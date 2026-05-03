@@ -1,0 +1,51 @@
+[project]
+name = "legal-risk-analyzer"
+version = "0.2.0"
+description = "法律文件风险点分析系统 - 基于 SeekDB 的 Agentic RAG + 智能记忆系统"
+requires-python = ">=3.11"
+dependencies = [
+    # LLM & Embedding
+    "openai>=1.0.0",
+    # 向量数据库
+    "pyseekdb>=1.2.0",
+    # 文档解析
+    "pypdf>=5.0.0",
+    "python-docx>=1.1.0",
+    # Web 框架
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+    "streamlit>=1.40.0",
+    # HTTP 客户端（前端调用后端）
+    "httpx>=0.27.0",
+    # 配置管理
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "agent",
+    "analyzer",
+    "api",
+    "database",
+    "knowledge_base",
+    "memory",
+    "frontend",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
